@@ -1,0 +1,90 @@
+id: io.github.fxcoudert.xmgrace
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+command: xmgrace
+
+finish-args:
+  # X11 and shared memory
+  - --share=ipc
+  - --socket=x11
+  # Filesystem access - home directory + internal/external media since xmgrace does not support xdg-portals for the filepicker
+  - --filesystem=home
+  - --filesystem=/media
+  - --filesystem=/run/media
+
+modules:
+  - name: xbitmaps
+    buildsystem: autotools
+    cleanup:
+      - /include
+      - /share/pkgconfig
+
+    sources:
+      - type: archive
+        url: https://www.x.org/releases/individual/data/xbitmaps-1.1.3.tar.xz
+        sha256: ad6cad54887832a17d86c2ccfc5e52a1dfab090f8307b152c78b0e1529cd0f7a
+
+  - name: openmotif
+    buildsystem: autotools
+    build-options:
+      # Ignore implicit-function-declaration warning during compile
+      cflags: -Wno-error=implicit-function-declaration
+    config-opts:
+      # Linker flag to the correct X11 library
+      - LDFLAGS=-lX11
+    cleanup:
+      - /include
+      - /lib/*.a
+      - /lib/*.la
+      - /share/man
+      - /share/Xm
+      - /bin/mwm
+      - /bin/uil
+      - /bin/xmbind
+      - /share/pkgconfig
+      - /lib/X11
+    sources:
+      - type: archive
+        url: https://sourceforge.net/projects/motif/files/Motif%202.3.8%20Source%20Code/motif-2.3.8.tar.gz/download
+        sha256: 859b723666eeac7df018209d66045c9853b50b4218cecadb794e2359619ebce7
+        dest-filename: motif-2.3.8.tar.gz
+
+  - name: xmgrace
+    buildsystem: autotools
+    config-opts:
+      # These libraries are optional in the source project and might be added at a later date
+      - --disable-pdfdrv
+      - --disable-netcdf
+      - --disable-fftw
+      - --with-bundled-t1lib=yes
+      # Necessary to compile and install properly
+      - acx_cv_motif=yes
+      - acx_cv_motif_library=-lXm
+      - --enable-grace-home=/app/share/xmgrace
+    build-options:
+      # Set correct flags and ignore implicit-int and implicit-function-declaration warnings during compilation
+      cflags: -I/app/include -Wno-error=implicit-int -Wno-error=implicit-function-declaration
+      ldflags: -L/app/lib
+    make-args:
+      - SUBDIRS=cephes T1lib Xbae/Xbae src grace_np fonts templates examples auxiliary
+    make-install-args:
+      - SUBDIRS=cephes T1lib Xbae/Xbae src grace_np fonts templates examples auxiliary
+    post-install:
+      - install -Dm755 /app/share/xmgrace/bin/xmgrace /app/bin/xmgrace
+      - install -Dm644 /run/build/xmgrace/io.github.fxcoudert.xmgrace.desktop /app/share/applications/io.github.fxcoudert.xmgrace.desktop
+      - install -Dm644 /run/build/xmgrace/io.github.fxcoudert.xmgrace.svg /app/share/icons/hicolor/scalable/apps/io.github.fxcoudert.xmgrace.svg
+      - install -Dm644 /run/build/xmgrace/io.github.fxcoudert.xmgrace.metainfo.xml /app/share/metainfo/io.github.fxcoudert.xmgrace.metainfo.xml
+    cleanup:
+      - /share/xmgrace/include
+      - /share/xmgrace/lib
+    sources:
+      - type: git
+        url: https://github.com/fxcoudert/xmgrace.git
+        commit: f6a9045e9028277fcf7ad297c4c0fdb766753376
+      - type: file
+        path: io.github.fxcoudert.xmgrace.desktop
+      - type: file
+        path: io.github.fxcoudert.xmgrace.svg
+      - type: file
+        path: io.github.fxcoudert.xmgrace.metainfo.xml

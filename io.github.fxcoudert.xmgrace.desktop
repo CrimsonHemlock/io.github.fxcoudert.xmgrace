@@ -1,0 +1,9 @@
+[Desktop Entry]
+
+Type=Application
+Name=xmgrace
+Comment=A 2D plotting tool for scientific data
+Exec=xmgrace
+Icon=io.github.fxcoudert.xmgrace
+Terminal=false
+Categories=Graphics;Science;Education;DataVisualization;Motif;2DGraphics;

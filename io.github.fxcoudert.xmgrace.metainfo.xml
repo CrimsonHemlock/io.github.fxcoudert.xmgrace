@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.fxcoudert.xmgrace</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+
+  <name>xmgrace</name>
+  <developer id="io.github.fxcoudert">
+    <name>François-Xavier Coudert</name>
+  </developer>
+
+  <icon type="stock">io.github.fxcoudert.xmgrace</icon>
+
+  <summary>2D scientific data plotting tool</summary>
+
+  <description>
+    <p>xmgrace is a 2D plotting tool for scientific data. It is a fork of Grace,
+  which itself descends from ACE/gr (also known as Xmgr). It supports a wide
+  range of plot types and can export to PostScript, SVG, and other formats.</p>
+  </description>
+
+  <categories>
+    <category>Graphics</category>
+    <category>Science</category>
+    <category>Education</category>
+    <category>DataVisualization</category>
+    <category>Motif</category>
+    <category>2DGraphics</category>
+  </categories>
+
+  <launchable type="desktop-id">io.github.fxcoudert.xmgrace.desktop</launchable>
+
+  <url type="homepage">https://github.com/fxcoudert/xmgrace</url>
+  <url type="vcs-browser">https://github.com/fxcoudert/xmgrace</url>
+
+  <releases>
+      <release version="20170525" date="2017-05-25"/>
+  </releases>
+
+  <content_rating type="oars-1.1"/>
+</component>

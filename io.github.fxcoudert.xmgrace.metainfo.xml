@@ -38,4 +38,27 @@
   </releases>
 
   <content_rating type="oars-1.1"/>
+  
+  <screenshots>
+    <screenshot type="default">
+      <caption>Main xmgrace window example 1</caption>
+      <image>https://raw.githubusercontent.com/CrimsonHemlock/io.github.fxcoudert.xmgrace/main/xmgrace_screenshot_1.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Main xmgrace window example 2</caption>
+      <image>https://raw.githubusercontent.com/CrimsonHemlock/io.github.fxcoudert.xmgrace/main/xmgrace_screenshot_2.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Main xmgrace window example 3</caption>
+      <image>https://raw.githubusercontent.com/CrimsonHemlock/io.github.fxcoudert.xmgrace/main/xmgrace_screenshot_3.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Main xmgrace window example 4</caption>
+      <image>https://raw.githubusercontent.com/CrimsonHemlock/io.github.fxcoudert.xmgrace/main/xmgrace_screenshot_4.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Main xmgrace window example 5</caption>
+      <image>https://raw.githubusercontent.com/CrimsonHemlock/io.github.fxcoudert.xmgrace/main/xmgrace_screenshot_5.png</image>
+    </screenshot>
+  </screenshots>
 </component>
